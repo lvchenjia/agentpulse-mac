@@ -185,10 +185,12 @@ struct DashboardView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Unlock AgentPulse Pro")
                 .font(.headline)
-            Text("Enter your one-time Lemon Squeezy license key to enable CSV exports, custom budget alerts, and multi-machine history.")
+            Text("Enter your one-time Creem license key to enable CSV exports, custom budget alerts, and multi-machine history.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            TextField("XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX", text: $vm.licenseKey)
+            Link("Buy Pro License ($19 via Creem)", destination: LicenseClient.checkoutURL)
+                .font(.caption.bold())
+            TextField("ABC123-XYZ456-XYZ456-XYZ456", text: $vm.licenseKey)
                 .textFieldStyle(.roundedBorder)
             if !vm.licenseMessage.isEmpty {
                 Text(vm.licenseMessage)

@@ -36,4 +36,24 @@ final class ScannerTests: XCTestCase {
         XCTAssertGreaterThan(snap.last7DaysCostUSD, 0)
         XCTAssertEqual(snap.dailyTrend.count, 7)
     }
+
+    func testCreemLicenseResponseParsing() throws {
+        let activeJSON = """
+        {"id":"lic_123","key":"ABC-123","status":"active","activation_limit":3,"instances":[]}
+        """.data(using: .utf8)!
+        let ok = LicenseClient.parseCreemResponse(activeJSON)
+        XCTAssertTrue(ok.isActive)
+
+        let inactiveJSON = """
+        {"status":"disabled","message":"License disabled"}
+        """.data(using: .utf8)!
+        let bad = LicenseClient.parseCreemResponse(inactiveJSON)
+        XCTAssertFalse(bad.isActive)
+        XCTAssertEqual(bad.message, "License disabled")
+
+        let body = try LicenseClient.buildRequestBody(key: "  ABC-123  ", instanceName: "M4-Mini")
+        let decoded = try JSONSerialization.jsonObject(with: body) as? [String: String]
+        XCTAssertEqual(decoded?["key"], "ABC-123")
+        XCTAssertEqual(decoded?["instance_name"], "M4-Mini")
+    }
 }

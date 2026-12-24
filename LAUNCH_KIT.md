@@ -6,9 +6,11 @@
 > **Important:** Do **NOT** use Lemon Squeezy — it closed to new signups in November 2026 and permanently shuts down on **March 31, 2027**.
 
 - **Global MoR (Best for China & Global Indie Devs): [Creem (`creem.io`)](https://creem.io)**
+  - Storefront: https://lvchenjia.me/silicondesk/
+  - Checkout Link ($19 one-time): https://www.creem.io/product/prod_6OuSgQIlyRvPYdwKPbGrHH
   - Fee: **3.9% + $0.40**
   - Supports **China individual ID / passport** and **direct Alipay RMB withdrawal**!
-  - Built-in license key API to swap into `Sources/AgentPulseCore/LicenseClient.swift` once you create your product.
+  - `Sources/AgentPulseCore/LicenseClient.swift` implements Creem's `/v1/licenses/activate` schema via a server-side proxy (`AGENTPULSE_LICENSE_ENDPOINT` / `Info.plist` key `AgentPulseLicenseEndpoint`) so your Creem merchant `x-api-key` is never embedded in the shipped `.app`.
 - **Alternative Global MoR:** **Paddle** (5% + $0.50, $100 min payout via Payoneer/wire).
 - **China Domestic Developers:** **爱发电 (Afdian, ~6% fee)** or direct 闲鱼 auto-delivery (`¥29–¥49`).
 

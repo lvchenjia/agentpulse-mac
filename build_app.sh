@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 echo "Building AgentPulse release binary..."
-swift build -c release
+swift build -c release --disable-sandbox
 
 APP_DIR="dist/AgentPulse.app"
 rm -rf "$APP_DIR" dist/AgentPulse-v1.0.zip
